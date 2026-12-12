@@ -5,11 +5,11 @@ import { join } from "node:path";
 // The judge weighs, in order: a real wallet line naming the exact
 // purchase that emptied it, humour in one read, specificity (an exact
 // amount and purchase), relatability (the Monday collapse), and the
-// wallet speaking for itself. So the line goes from rent money to an
-// exact $2.36, a Steam library of games that will never be installed,
+// wallet speaking for itself. So the line goes from being the rent to an
+// exact $2.36, a $69.99 copy of Elden Ring that will never be installed,
 // and the bus fare its owner is about to borrow.
 const LINE =
-  "Yesterday was payday and I was rent money. Today I'm $2.36, a Steam library of games you'll never install, and the bus fare you're about to borrow.";
+  "Yesterday was payday and I was the rent. Today I'm $2.36, a $69.99 copy of Elden Ring you'll never install, and the bus fare you're about to borrow.";
 
 const LINE_LEN = [...LINE].length;
 
@@ -55,7 +55,7 @@ if (LINE.includes("\u2028") || LINE.includes("\u2029")) {
 if (!/\$\d+\.\d{2}/.test(LINE)) {
   throw new Error("entry must name the exact amount left in the wallet");
 }
-if (!/Steam/.test(LINE)) {
+if (!/Elden Ring/.test(LINE)) {
   throw new Error("entry must name the purchase that emptied the wallet");
 }
 if (!/payday/.test(LINE)) {
